@@ -2,8 +2,8 @@
 
 ## Entità
 
-- **Evento**: un appuntamento del festival. Gli eventi sono raccolti in `eventi.json`.
-- **Sede**: un luogo in cui si svolgono gli appuntamenti. Le sedi sono raccolte in `sedi.json`.
+- **Evento**: un appuntamento del festival. Gli eventi sono raccolti nella scheda `Eventi` del foglio Google `Segnale`.
+- **Sede**: un luogo in cui si svolgono gli appuntamenti. Le sedi sono raccolte nella scheda `Sedi` dello stesso foglio.
 
 ## Campi di Evento
 
@@ -29,11 +29,7 @@
 
 ## Chiavi e relazione
 
-Il campo `id` è la chiave primaria di ogni entità. È un numero intero, univoco all’interno della propria entità e stabile nel tempo.
-
-Il campo `sede_id` è la chiave esterna di Evento e fa riferimento a `Sede.id`. Ogni evento si svolge in una sede e ogni sede può ospitare zero, uno o più eventi.
-
-Per esempio, l’evento «Materia seconda» ha `sede_id` uguale a `2` e si svolge nella sede «Spazio Forma — Politecnico al Valentino», che ha `id` uguale a `2`.
+Nei CSV pubblicati gli identificativi vengono letti come testo. La pagina associa ogni evento alla sua sede confrontando `Eventi.sede_id` con `Sedi.id`.
 
 ## Quantità
 
@@ -41,11 +37,13 @@ I file contengono **6 eventi e 3 sedi**.
 
 ## Aggiornamento
 
-Chi gestisce il sito modifica i file JSON nella repository e pubblica le modifiche su GitHub Pages. Per aggiornare il nome o l’indirizzo di una sede, modifica il record corrispondente in `sedi.json`.
+Chi ha accesso in modifica aggiorna le celle del foglio Google `Segnale`. Le schede `Eventi`, `Sedi` e `Notizie` sono pubblicate separatamente in formato CSV. La scheda `Notizie` raccoglie titolo, link e data dal feed ANSA Piemonte.
+
+Per aggiornare il nome di una sede, si modifica la cella `nome` nella scheda `Sedi`. Dopo l’aggiornamento del CSV pubblicato, basta ricaricare la pagina. La modifica della cella non richiede un commit.
 
 ## Che cosa mostra la pagina
 
-La pagina Programma mostra una scheda per ogni evento, con immagine, titolo, data, orario, categoria, descrizione e nome della sede. Il nome della sede viene letto da `sedi.json` tramite `sede_id`.
+La pagina Programma legge i CSV pubblicati delle schede `Eventi` e `Sedi` con Papa Parse. Mostra una scheda per ogni evento, con immagine, titolo, data, orario, categoria, descrizione e nome della sede. Se `sede_id` non corrisponde a una sede, mostra «Sede da definire».
 
 ## Schema Evento–Sede
 

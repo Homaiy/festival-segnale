@@ -1,6 +1,8 @@
-# Resoconto del lavoro con l’AI — Segnale
+# Resoconto del lavoro con l’AI 
 
-Programma dai dati e meteo
+## Esercitazione 8
+
+Programma dai dati e meteo 
 
 - Capire la consegna: All’inizio ho chiesto al chatbot di spiegarmi le slide una alla volta e di indicarmi cosa fare in pratica. L’esempio dei due eventi nella stessa sede mi ha chiarito a cosa serve `sede_id`: ogni evento contiene il numero della sua sede e il programma usa quel numero per trovare il nome in `sedi.json`.
 
@@ -15,3 +17,18 @@ Programma dai dati e meteo
 - Aggiungere e provare il meteo: Ho chiesto dove inserire il riquadro in `info.html` e ho usato il codice proposto per `meteo.js`. In Live Preview ho visto la temperatura, la velocità del vento, l’ora del dato e il link alla fonte Open-Meteo con la licenza CC BY 4.0. Per simulare un errore ho chiesto quale `temperature_2m` dovessi cambiare, perché compariva in più punti del codice. Ho cambiato solo il parametro nell’indirizzo della richiesta, scrivendo `temperatura_2m`, e ho verificato che nel riquadro comparisse «Il meteo non è disponibile al momento».
 
 - Controllo su schermi divers: Ho controllato le pagine Programma e Info e luoghi a tre larghezze, corrispondenti a telefono, tablet e computer.
+
+
+## Esercitazione 9
+
+Ho usato l’AI per convertire `eventi.json` e `sedi.json` in CSV,
+per adattare il codice della pagina Programma alla lettura dei CSV
+pubblicati e per aggiornare la documentazione in `SCHEMA.md`.
+
+Ho importato i dati in Google Sheets e ho verificato in Live Preview
+che la pagina mostri il nuovo nome di una sede dopo una modifica nel
+foglio, che mostri «Sede da definire» per un `sede_id` inesistente,
+che aggiorni il numero di eventi quando rimuovo alcune righe e che
+mostri un messaggio di errore quando il link degli eventi è errato.
+
+Al termine delle prove ho ripristinato i dati e il link originali.

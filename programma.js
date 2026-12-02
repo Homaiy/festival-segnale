@@ -9,27 +9,31 @@ const formatoData = new Intl.DateTimeFormat("it-IT", {
   timeZone: "UTC",
 });
 
-async function leggiJSON(percorso) {
-  const risposta = await fetch(percorso);
+async function leggiCSV(indirizzo, campiRichiesti) {
+  const risposta = await fetch(indirizzo);
 
   if (!risposta.ok) {
-    throw new Error(`Impossibile leggere ${percorso} (${risposta.status})`);
+    throw new Error(`Impossibile leggere il CSV (${risposta.status}).`);
   }
 
-  const dati = await risposta.json();
+  const risultato = Papa.parse(await risposta.text(), {
+    header: true,
+    delimiter: ",",
+    skipEmptyLines: "greedy",
+  });
 
-  if (!Array.isArray(dati)) {
-    throw new Error(`Il file ${percorso} deve contenere un elenco.`);
+  if (risultato.errors.length || !campiRichiesti.every((campo) => risultato.meta.fields?.includes(campo))) {
+    throw new Error("Il CSV non contiene i dati previsti.");
   }
 
-  return dati;
+  return risultato.data;
 }
 
 async function caricaProgramma() {
   try {
     const [eventi, sedi] = await Promise.all([
-      leggiJSON("dati/eventi.json"),
-      leggiJSON("dati/sedi.json"),
+      leggiCSV("https://docs.google.com/spreadsheets/d/e/2PACX-1vSQ4LBYVCsq1-7zj45w2lupKTBL6UHPYloELxlm_LAbLs4YmJVyJXPTjx0-2oEHzMKc8ydVnb5jhabE/pub?gid=409357966&single=true&output=csv", ["id", "titolo", "data", "orario", "categoria", "descrizione", "immagine", "immagine_alt", "sede_id"]),
+      leggiCSV("https://docs.google.com/spreadsheets/d/e/2PACX-1vSQ4LBYVCsq1-7zj45w2lupKTBL6UHPYloELxlm_LAbLs4YmJVyJXPTjx0-2oEHzMKc8ydVnb5jhabE/pub?gid=12902397&single=true&output=csv", ["id", "nome", "indirizzo"]),
     ]);
 
     if (eventi.length === 0) {
@@ -67,7 +71,7 @@ async function caricaProgramma() {
     listaEventi.append(schede);
     stato.hidden = true;
   } catch (errore) {
-    stato.textContent = "Il programma non è disponibile.";
+    stato.textContent = "Il programma non è disponibile. Riprova più tardi.";
     console.error(errore);
   }
 }
