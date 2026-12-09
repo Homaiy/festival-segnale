@@ -53,42 +53,7 @@
   <h2 id="titolo-galleria">Scoprire le sedi</h2>
 
   <div class="swiper galleria-sedi">
-    <div class="swiper-wrapper">
-
-      <div class="swiper-slide">
-        <figure>
-          <img src="assets/luoghi/sede-centrale.jpg"
-               alt="Sede centrale del Politecnico di Torino in Corso Duca degli Abruzzi">
-          <figcaption>
-            <strong>Sede centrale</strong><br>
-            Corso Duca degli Abruzzi 24 — Officina Nord
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="swiper-slide">
-        <figure>
-          <img src="assets/luoghi/politecnico-valentino.jpg"
-               alt="Cortile della sede del Politecnico al Valentino">
-          <figcaption>
-            <strong>Politecnico al Valentino</strong><br>
-            Viale Mattioli 39 — Spazio Forma
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="swiper-slide">
-        <figure>
-          <img src="assets/luoghi/mirafiori.jpg"
-               alt="Edificio della sede di Mirafiori a Torino">
-          <figcaption>
-            <strong>Sede di Mirafiori</strong><br>
-            Corso Luigi Settembrini 178 — Cortile Comune
-          </figcaption>
-        </figure>
-      </div>
-
-    </div>
+    <div class="swiper-wrapper" id="galleria-sedi-slides"></div>
 
     <div class="swiper-button-prev"></div>
     <div class="swiper-button-next"></div>
@@ -110,34 +75,10 @@
   
   <h3>Le sedi del festival</h3>
 
-  <div class="sede">
-    <h4>Sede centrale</h4>
-    <p>Corso Duca degli Abruzzi 24, Torino</p>
-    <a href="https://www.google.com/maps/dir/?api=1&destination=Corso+Duca+degli+Abruzzi+24+Torino"
-       target="_blank" rel="noopener noreferrer">
-      Indicazioni stradali
-    </a>
-  </div>
+  <p id="sedi-stato" role="status">Caricamento delle sedi…</p>
+  <div id="lista-sedi"></div>
 
-  <div class="sede">
-    <h4>Politecnico al Valentino</h4>
-    <p>Viale Mattioli 39, Torino</p>
-    <a href="https://www.google.com/maps/dir/?api=1&destination=Viale+Mattioli+39+Torino"
-       target="_blank" rel="noopener noreferrer">
-      Indicazioni stradali
-    </a>
-  </div>
-
-  <div class="sede">
-    <h4>Sede di Mirafiori</h4>
-    <p>Corso Luigi Settembrini 178, Torino</p>
-    <a href="https://www.google.com/maps/dir/?api=1&destination=Corso+Luigi+Settembrini+178+Torino"
-       target="_blank" rel="noopener noreferrer">
-      Indicazioni stradali
-    </a>
-  </div>
-
-</div>
+    </div>
 
 </section>
 
@@ -145,23 +86,10 @@
 
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
-<script>
-  const swiper = new Swiper('.galleria-sedi', {
-    slidesPerView: 1,
-    loop: false,
-    autoplay: false,
 
-    keyboard: {
-    enabled: true,
-    onlyInViewport: true,
-  },
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="info.js" defer></script>
 
-    navigation: {
-      nextEl: '.galleria-sedi .swiper-button-next',
-      prevEl: '.galleria-sedi .swiper-button-prev',
-    },
-  });
-</script>
 <script src="meteo.js" defer></script>
 </body>
 </html>

@@ -32,3 +32,11 @@ che aggiorni il numero di eventi quando rimuovo alcune righe e che
 mostri un messaggio di errore quando il link degli eventi è errato.
 
 Al termine delle prove ho ripristinato i dati e il link originali.
+
+## Sessione 1 — Esercitazione 10
+
+- **Impostare Supabase.** Ho chiesto al chatbot di spiegarmi le slide e di guidarmi nell’importazione dei CSV. Ho creato prima `sedi` e poi `eventi`, collegando `eventi.sede_id` a `sedi.id`. Ho configurato le policy RLS di lettura e il permesso `SELECT` per `anon`. Lo SQL Editor ha confermato l’esecuzione dei comandi.
+- **Collegare il Programma.** Ho condiviso `programma.html` per capire dove intervenire. Ho sostituito Papa Parse con `supabase-js` e ho adattato `programma.js` per leggere entrambe le tabelle. Nel pannello Network ho verificato che le richieste a `eventi` e `sedi` restituissero lo stato 200 e che le schede mostrassero i nomi delle sedi.
+- **Generare Info e luoghi.** Ho chiesto quali blocchi modificare in `info.html` e ho aggiunto `info.js` per generare la galleria e le schede delle sedi con gli eventi ospitati. La pagina inizialmente non mostrava i dati perché in `info.js` erano rimasti l’indirizzo e la chiave di esempio. Ho inserito l’indirizzo del progetto e la chiave pubblicabile e ho verificato che i contenuti comparissero.
+- **Provare le modifiche dal pannello.** Ho verificato che il nuovo nome di una sede comparisse nelle due pagine dopo averle ricaricate e che Supabase rifiutasse un `sede_id` inesistente. Ho controllato nel pannello che il progetto risultasse Healthy.
+- **Aggiornare la scheda dati.** Ho chiesto al chatbot di aggiornare `dati/SCHEMA.md` con i tipi delle colonne, i cinque nuovi campi di `sedi`, la chiave esterna, le regole di lettura e la procedura di aggiornamento dal pannello. Ho chiesto infine di registrare il lavoro di questa sessione nel resoconto.

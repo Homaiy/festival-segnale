@@ -1,3 +1,8 @@
+const database = window.supabase.createClient(
+  "https://uusmqzdcpfevqtjduerv.supabase.co",
+  "sb_publishable_G_MSVludkVvqjYEFt7Wlnw_lUaYyhUZ"
+);
+
 const listaEventi = document.querySelector("#lista-eventi");
 const stato = document.querySelector("#programma-stato");
 const modello = document.querySelector("#modello-evento");
@@ -9,31 +14,22 @@ const formatoData = new Intl.DateTimeFormat("it-IT", {
   timeZone: "UTC",
 });
 
-async function leggiCSV(indirizzo, campiRichiesti) {
-  const risposta = await fetch(indirizzo);
+async function leggiTabella(nomeTabella) {
+  const { data, error } = await database
+    .from(nomeTabella)
+    .select("*")
+    .order("id");
 
-  if (!risposta.ok) {
-    throw new Error(`Impossibile leggere il CSV (${risposta.status}).`);
-  }
+  if (error) throw error;
 
-  const risultato = Papa.parse(await risposta.text(), {
-    header: true,
-    delimiter: ",",
-    skipEmptyLines: "greedy",
-  });
-
-  if (risultato.errors.length || !campiRichiesti.every((campo) => risultato.meta.fields?.includes(campo))) {
-    throw new Error("Il CSV non contiene i dati previsti.");
-  }
-
-  return risultato.data;
+  return data;
 }
 
 async function caricaProgramma() {
   try {
     const [eventi, sedi] = await Promise.all([
-      leggiCSV("https://docs.google.com/spreadsheets/d/e/2PACX-1vSQ4LBYVCsq1-7zj45w2lupKTBL6UHPYloELxlm_LAbLs4YmJVyJXPTjx0-2oEHzMKc8ydVnb5jhabE/pub?gid=409357966&single=true&output=csv", ["id", "titolo", "data", "orario", "categoria", "descrizione", "immagine", "immagine_alt", "sede_id"]),
-      leggiCSV("https://docs.google.com/spreadsheets/d/e/2PACX-1vSQ4LBYVCsq1-7zj45w2lupKTBL6UHPYloELxlm_LAbLs4YmJVyJXPTjx0-2oEHzMKc8ydVnb5jhabE/pub?gid=12902397&single=true&output=csv", ["id", "nome", "indirizzo"]),
+      leggiTabella("eventi"),
+      leggiTabella("sedi"),
     ]);
 
     if (eventi.length === 0) {
